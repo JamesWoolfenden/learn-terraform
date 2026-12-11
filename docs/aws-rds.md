@@ -30,7 +30,7 @@ resource "aws_db_instance" "employee" {
   engine               = "mysql"
   engine_version       = "5.7"
   instance_class       = "db.t2.micro"
-  name                 = "mydb"
+  db_name              = "mydb"
   skip_final_snapshot  = true
   publicly_accessible  = false
   username             = "Sleepycat"

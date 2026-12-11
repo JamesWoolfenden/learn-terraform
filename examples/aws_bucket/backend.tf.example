@@ -1,0 +1,11 @@
+# Once the bucket exists, point other configurations at it.
+# S3 native state locking (use_lockfile) replaces the old DynamoDB lock table.
+terraform {
+  backend "s3" {
+    bucket       = "<account-id>-terraform-state"
+    key          = "example/terraform.tfstate"
+    region       = "eu-west-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

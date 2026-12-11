@@ -1,6 +1,6 @@
 resource "aws_security_group" "employee" {
   description = "employee security group"
-  vpc_id      = "vpc-6bfee20f"
+  vpc_id      = var.vpc_id
 
   ingress {
     from_port   = 3306

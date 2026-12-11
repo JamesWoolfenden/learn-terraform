@@ -61,6 +61,8 @@ Add the file **data.aws_caller_identity.current.tf** to return the AWS account n
 data "aws_caller_identity" "current" {}
 ```
 
+NOTE: Terraform 1.10+ can lock state in S3 itself with `use_lockfile = true` in the backend block, so the DynamoDB table below is now optional (see **examples/aws_bucket/backend.tf.example**).
+
 and the file **aws_dynamodb_table.dynamodb-state-lock.tf**, to help stop concurrent writes.
 
 ```terraform

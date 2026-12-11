@@ -30,14 +30,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Checkout"
-        uses: actions/checkout@master
+        uses: actions/checkout@v7
       - name: Run a Terraform init
-        uses: docker://hashicorp/terraform:0.12.13
+        uses: docker://hashicorp/terraform:1.17.2
         with:
           entrypoint: terraform
           args: init example/examplea
       - name: "Terraform Validate"
-        uses: docker://hashicorp/terraform:0.12.13
+        uses: docker://hashicorp/terraform:1.17.2
         with:
           entrypoint: terraform
           args: validate example/examplea
@@ -46,7 +46,7 @@ jobs:
     name: versioning
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v7
       - name: Bump version and push tag
         uses: anothrNick/github-tag-action@master
         env:

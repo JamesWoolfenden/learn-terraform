@@ -246,23 +246,23 @@ This is this repos pre-commit configuration.
 ---
 # yamllint disable rule:indentation
 repos:
-  - repo: git://github.com/pre-commit/pre-commit-hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v2.4.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-added-large-files
-  - repo: git://github.com/Lucas-C/pre-commit-hooks
+  - repo: https://github.com/Lucas-C/pre-commit-hooks
     rev: v1.1.7
     hooks:
       - id: forbid-tabs
         exclude_types: [python, javascript, dtd, markdown, makefile]
         exclude: binary|\.bin$
-  - repo: git://github.com/kintoandar/pre-commit.git
+  - repo: https://github.com/kintoandar/pre-commit.git
     rev: v2.1.0
     hooks:
       - id: terraform_fmt
-  - repo: git://github.com/pre-commit/pre-commit-hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v2.4.0
     hooks:
       - id: detect-aws-credentials
@@ -271,11 +271,11 @@ repos:
     rev: 1.0.5
     hooks:
       - id: shell-lint
-  - repo: git://github.com/igorshubovych/markdownlint-cli
-    rev: v0.19.0
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.50.0
     hooks:
       - id: markdownlint
-  - repo: git://github.com/adrienverge/yamllint
+  - repo: https://github.com/adrienverge/yamllint
     rev: v1.18.0
     hooks:
       - id: yamllint
@@ -284,7 +284,7 @@ repos:
         entry: yamllint
         language: python
         types: [file, yaml]
-  - repo: git://github.com/prettier/prettier
+  - repo: https://github.com/prettier/prettier
     rev: 1.18.2
     hooks:
       - id: prettier

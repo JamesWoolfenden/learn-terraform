@@ -135,7 +135,7 @@ Has a standard set of pre-commit hooks for working with Terraform and AWS. You'l
 default_language_version:
   python: python3
 repos:
-  - repo: git://github.com/pre-commit/pre-commit-hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v2.5.0
     hooks:
       - id: check-json
@@ -149,7 +149,7 @@ repos:
           - --autofix
       - id: detect-aws-credentials
       - id: detect-private-key
-  - repo: git://github.com/Lucas-C/pre-commit-hooks
+  - repo: https://github.com/Lucas-C/pre-commit-hooks
     rev: v1.1.7
     hooks:
       - id: forbid-tabs
@@ -161,15 +161,15 @@ repos:
           - makefile
           - xml
         exclude: binary|\.bin$
-  - repo: git://github.com/jameswoolfenden/pre-commit-shell
+  - repo: https://github.com/jameswoolfenden/pre-commit-shell
     rev: 0.0.2
     hooks:
       - id: shell-lint
-  - repo: git://github.com/igorshubovych/markdownlint-cli
+  - repo: https://github.com/igorshubovych/markdownlint-cli
     rev: v0.22.0
     hooks:
       - id: markdownlint
-  - repo: git://github.com/adrienverge/yamllint
+  - repo: https://github.com/adrienverge/yamllint
     rev: v1.20.0
     hooks:
       - id: yamllint
@@ -178,7 +178,7 @@ repos:
         entry: yamllint
         language: python
         types: [file, yaml]
-  - repo: git://github.com/jameswoolfenden/pre-commit
+  - repo: https://github.com/jameswoolfenden/pre-commit
     rev: 0.1.23
     hooks:
       - id: terraform-fmt
@@ -319,7 +319,7 @@ Create a file called **terraform.tf** in your template:
 
 ```terraform
 terraform {
-    required_version="0.12.21"
+    required_version = ">= 1.5"
 }
 ```
 
@@ -344,9 +344,17 @@ module codebuild {
 Using shiny things is great, what's not great is code that worked yesterday breaking because a plugin/provider changed. Specify the version in your **provider.tf** file.
 
 ```terraform
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "6.73.0"
+    }
+  }
+}
+
 provider "aws" {
-  region  = "eu-west-1"
-  version = "2.15.0"
+  region = "eu-west-1"
 }
 ```
 

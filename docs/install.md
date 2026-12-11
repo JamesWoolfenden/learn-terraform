@@ -91,7 +91,6 @@ Open **basic-gcp-auth** in your console, and update your **provider.gcp.tf** to 
 provider "google" {
   project     = "examplea"
   region      = "us-central1"
-  version     = "2.17"
 }
 ```
 

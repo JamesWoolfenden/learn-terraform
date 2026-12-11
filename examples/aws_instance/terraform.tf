@@ -2,16 +2,16 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "6.43.0"
+      version = "6.73.0"
     }
     local = {
       source  = "hashicorp/local"
-      version = "2.8.0"
+      version = "2.9.1"
     }
     tls = {
       source  = "hashicorp/tls"
-      version = "4.2.1"
+      version = "4.4.2"
     }
   }
-  required_version = ">= 0.14"
+  required_version = ">= 1.5"
 }

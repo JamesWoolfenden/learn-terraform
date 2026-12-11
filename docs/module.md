@@ -240,13 +240,13 @@ repos:
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-added-large-files
-  - repo: git://github.com/Lucas-C/pre-commit-hooks
+  - repo: https://github.com/Lucas-C/pre-commit-hooks
     rev: v1.1.6
     hooks:
       - id: forbid-tabs
         exclude_types: [python, javascript, dtd, markdown, makefile]
         exclude: binary|\.bin$
-  - repo: git://github.com/kintoandar/pre-commit.git
+  - repo: https://github.com/kintoandar/pre-commit.git
     rev: v2.1.0
     hooks:
       - id: terraform_fmt
@@ -260,8 +260,8 @@ repos:
     rev: 1.0.4
     hooks:
       - id: shell-lint
-  - repo: git://github.com/igorshubovych/markdownlint-cli
-    rev: v0.14.0
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.50.0
     hooks:
       - id: markdownlint
 ```
@@ -348,11 +348,16 @@ output account_id {
 The example serves 2 purposes, as a test and as a reference implementation.
 
 In the root, add a folder **example/exampleA**
-In there you'll need a **provider.aws.tf**
+In there you'll need a **terraform.tf**
 
 ```terraform
-provider "aws" {
-  version = "3.11.0"
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "6.73.0"
+    }
+  }
 }
 ```
 

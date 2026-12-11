@@ -88,9 +88,8 @@ The default provider is passed in without you seeing anything, but a non default
 
 ```terraform
 provider "aws" {
-  alias   = "secondary"
-  region  = "us-east-1"
-  version = "2.35.0"
+  alias  = "secondary"
+  region = "us-east-1"
 }
 ```
 

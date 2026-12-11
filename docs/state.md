@@ -94,7 +94,7 @@ Add a File to your templates (**terraform.tf**) with content like:
 
 ```terraform
 terraform {
-   required_version="12.10"
+   required_version = ">= 1.5"
 }
 ```
 

@@ -20,37 +20,21 @@ resource "aws_instance" "web" {
 ```
 
 Rather than hard-coding the AMI like above, a better and more maintainable way it to get the latest AMI made of that type:
-Adding an ami data source is a better way, like this one for ubuntu xenial **data.aws_ami.xenial.tf**:
+Adding an ami data source is a better way, like this one that reads the current Amazon Linux 2023 AMI from the SSM parameter AWS publishes, **data.aws_ssm_parameter.al2023.tf**:
 
 ```terraform
-data "aws_ami" "xenial" {
-  most_recent      = true
-  owners           = ["099720109477"]
-
-  filter {
-    name = "name"
-    values = ["ubuntu/images/*ubuntu-xenial-16.04-amd64-server-*"]
-  }
-
-  filter {
-    name = "root-device-type"
-    values = ["ebs"]
-  }
-
-  filter {
-    name = "virtualization-type"
-    values = ["hvm"]
-  }
+data "aws_ssm_parameter" "al2023" {
+  name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 }
 ```
 
 Then update the AMI reference in aws_instance to:
 
 ```terraform
-ami           = data.aws_ami.xenial.id
+ami           = data.aws_ssm_parameter.al2023.value
 ```
 
-If you apply now the latest xenial AMI will start, and as just about every other property isn't specified it will use the defaults for VPC, Subnet and Security Group.
+If you apply now the latest Amazon Linux 2023 AMI will start, and as just about every other property isn't specified it will use the defaults for VPC, Subnet and Security Group.
 
 ```terraform
  + aws_instance.web
@@ -108,8 +92,13 @@ resource "tls_private_key" "ssh" {
 and add a new provider for tls **provider.tls.tf**:
 
 ```terraform
-provider tls {
-    version="2.1.1"
+terraform {
+  required_providers {
+    tls = {
+      source  = "hashicorp/tls"
+      version = "4.4.2"
+    }
+  }
 }
 ```
 
@@ -139,8 +128,13 @@ resource "local_file" "ssh-public" {
 This needs a provider for file **provider.local.tf**:
 
 ```terraform
-provider local {
-  version="1.4"
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "2.9.1"
+    }
+  }
 }
 ```
 
@@ -148,7 +142,7 @@ Update the **aws_instance** resource to link to the new key:
 
 ```terraform
 resource aws_instance web {
-  ami           = data.aws_ami.xenial.id
+  ami           = data.aws_ssm_parameter.al2023.value
   instance_type = "t2.micro"
   tags          = var.common_tags
   key_name      = aws_key_pair.ssh.key_name
