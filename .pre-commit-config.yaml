@@ -55,3 +55,9 @@ repos:
       - id: checkov
         verbose: true
         entry: checkov -d examples
+  - repo: https://github.com/jameswoolfenden/ghat
+    rev: 36915dbd741d332a85336475e9e8f982e3bd1871 # v0.1.65
+    hooks:
+      - id: ghat-go
+        entry: ghat swot -d .github
+      - id: ghat-go-sift
